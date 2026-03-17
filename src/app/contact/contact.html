@@ -1,0 +1,38 @@
+<div class="container-fluid bg-light mt-3 p-5">
+    <p class="text-primary">Componente: contact</p>
+    <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" novalidate>
+        <div class="mb-3">
+            <label for="contactName" class="form-label">Nombre</label>
+            <input
+                type="text"
+                class="form-control"
+                id="contactName"
+                name="name"
+                [(ngModel)]="formData.name"
+                #nameModel="ngModel"
+                required
+            >
+            <div class="text-danger small mt-1" *ngIf="nameModel.invalid && nameModel.touched">
+                El nombre es obligatorio.
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="contactEmail" class="form-label">Email</label>
+            <input
+                type="email"
+                class="form-control"
+                id="contactEmail"
+                name="email"
+                [(ngModel)]="formData.email"
+                #emailModel="ngModel"
+                required
+                email
+            >
+            <div class="text-danger small mt-1" *ngIf="emailModel.invalid && emailModel.touched">
+                Ingresa un email valido.
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary" >Enviar</button>
+         <!-- <button type="submit" class="btn btn-primary" [disabled]="contactForm.invalid">Enviar</button> -->
+    </form>
+</div>

@@ -1,0 +1,25 @@
+<div class="container-fluid bg-light mt-3 p-5">
+    <p class="text-primary">Componente: product-detail</p>
+    <h3>Detalle del Producto</h3>
+    <div class="card" *ngIf="product; else notFoundBlock">
+        <div class="card-body">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="mb-2"><strong>ID:</strong> {{ product.id }}</p>
+            <p class="mb-2"><strong>Categoría:</strong> {{ product.category }}</p>
+            <p class="mb-2"><strong>Precio:</strong> S/. {{ product.price | number:'1.2-2' }}</p>
+            <p class="mb-2"><strong>Descuento:</strong> 
+                <span [appOfferHighlight]="(product.discount ?? 0) > 0"> {{ product.discount | discountLabel }}</span>
+            </p>
+            <p class="mb-0"><strong>Descripción:</strong> {{ product.description }}</p>
+        </div>
+    </div>
+
+    <ng-template #notFoundBlock>
+        <p class="text-danger mb-0">No se encontró el producto seleccionado.</p>
+    </ng-template>
+
+    <div class="mt-3">
+        <button class="btn btn-outline-secondary" [routerLink]="['/products']">Volver a productos</button>
+    </div>
+
+</div>

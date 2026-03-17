@@ -1,0 +1,31 @@
+<div class="container-fluid bg-light mt-3 p-5">
+    <p class="text-primary">Componente: products</p>
+    <h3>Lista de Productos de Limpieza</h3>
+    <table class="table">
+        <thead>
+            <tr class="text-center">
+                <th scope="col">#</th>
+                <th scope="col" class="text-start">Producto</th>
+                <th scope="col">Precio</th>
+                <th scope="col" class="text-start">Detalle</th>
+                <th scope="col">Descuento</th>
+                <th>Accion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="text-center" *ngFor="let productValue of productsList; let item = index; trackBy: trackByProductId">
+                <th scope="row">{{ item + 1 }}</th>
+                <td class="text-start">{{ productValue.name }}</td>
+                <td>S/. {{ productValue.price | number:'1.2-2' }}</td>
+                <td class="text-start">{{ productValue.description }}</td>
+                <td [appOfferHighlight]="(productValue.discount ?? 0) > 0">
+                        {{ productValue.discount | discountLabel }}
+                </td>
+                <td>
+                    <button class="btn btn-primary btn-sm me-2" [routerLink]="['/products', productValue.id]">Editar</button>
+                    <button class="btn btn-danger btn-sm">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
